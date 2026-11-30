@@ -1,0 +1,10 @@
+{
+  "name": "hekkaro-event",
+  "version": "2.0.0",
+  "description": "HekkaroEvent - social task unlock system with unique event codes (Vercel + Turso, or run locally)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "@libsql/client": "^0.18.0" },
+  "license": "MIT"
+}
