@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HekkaroEvent - Complete Tasks. Unlock Rewards.</title>
+  <meta name="description" content="Complete all social tasks to unlock your exclusive Minecraft Event Code!">
+  <meta name="theme-color" content="#07041a">
+  <link rel="icon" type="image/png" href="/assets/icons/rocket.png">
+  <link rel="preload" href="/fonts/silkscreen-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <div class="deco" aria-hidden="true">
+    <img class="d1" src="/assets/icons/saturn.png" alt="">
+    <img class="d2" src="/assets/icons/lightning.png" alt="">
+    <img class="d3" src="/assets/icons/hood.png" alt="">
+    <img class="d4" src="/assets/icons/coin.png" alt="">
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <a class="logo" href="/" aria-label="HekkaroEvent home">
+        <span class="logo-mark"><img src="/assets/icons/rocket.png" alt="" width="44" height="44"></span>
+        <span class="logo-word" id="logo-word">Hekkaro<span class="ev">Event</span></span>
+      </a>
+      <h1 class="headline" id="headline">Complete Tasks. Unlock Rewards.</h1>
+      <p class="subtitle" id="subtitle">Complete all social tasks to unlock your exclusive Minecraft Event Code!</p>
+    </header>
+
+    <section class="progress glass" aria-label="Task progress">
+      <div class="progress-top">
+        <span class="count" id="count">Loading your quest…</span>
+        <span class="pct" id="pct">0%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+        <div class="bar-fill" id="bar-fill"></div>
+      </div>
+    </section>
+
+    <section aria-label="Tasks">
+      <ol class="rail" id="rail" aria-live="polite">
+        <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+      </ol>
+    </section>
+
+    <footer class="foot">
+      <p>One code per player. Your progress is saved in this browser, so come back on the same one.</p>
+    </footer>
+  </main>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

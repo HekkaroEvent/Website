@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin - HekkaroEvent</title>
+  <link rel="icon" type="image/png" href="/assets/icons/rocket.png">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="wrap admin">
+
+    <!-- sign in -->
+    <section id="login" class="login glass hidden">
+      <span class="logo-mark" style="display:inline-block"><img src="/assets/icons/hood.png" alt="" width="44" height="44"></span>
+      <h1>Admin sign in</h1>
+      <p>Manage tasks, links and event codes.</p>
+      <form id="login-form">
+        <label class="field"><span>Password</span><input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+        <button class="btn primary" style="width:100%" type="submit"><span class="btn-label">Sign in</span></button>
+      </form>
+    </section>
+
+    <!-- dashboard -->
+    <div id="app" class="hidden">
+      <header class="a-top">
+        <a class="logo" href="/admin"><span class="logo-mark"><img src="/assets/icons/rocket.png" alt="" width="32" height="32"></span><span class="logo-word">Hekkaro<span class="ev">Event</span> admin</span></a>
+        <div class="right">
+          <a class="btn ghost small" href="/" target="_blank" rel="noopener"><span class="btn-label">View site</span></a>
+          <button class="btn ghost small" id="logout"><span class="btn-label">Sign out</span></button>
+        </div>
+      </header>
+
+      <div class="stats" id="stats"></div>
+
+      <h2 class="sec">Tasks</h2>
+      <p class="sec-note">Players complete tasks top to bottom, so the order here is the unlock order. Changes show on the site straight away.</p>
+      <div class="tlist" id="tlist"></div>
+      <div style="margin-top:14px"><button class="btn primary" id="add"><span class="btn-label">Add task</span></button></div>
+      <div class="tasks-done" id="tasks-done"></div>
+
+      <h2 class="sec">Site and codes</h2>
+      <form class="glass" id="settings" style="padding:22px">
+        <label class="field"><span>Headline</span><input type="text" id="s-headline" maxlength="120"></label>
+        <label class="field"><span>Subtitle</span><textarea id="s-subtitle" rows="2" maxlength="240"></textarea></label>
+        <div class="row2">
+          <label class="field"><span>Site name</span><input type="text" id="s-site" maxlength="60"><small>Ending in “Event” colours that part of the logo.</small></label>
+          <label class="field"><span>Code prefix</span><input type="text" id="s-prefix" maxlength="12"><small>Codes look like prefix + random characters.</small></label>
+        </div>
+        <div class="row3">
+          <label class="field"><span>Random characters in code</span><input type="number" id="s-len" min="5" max="16"></label>
+          <label class="field"><span>Wait before confirming (seconds)</span><input type="number" id="s-wait" min="0" max="120"><small>Time after opening a link before “I’ve done it” is accepted.</small></label>
+          <label class="field"><span>Max codes per network</span><input type="number" id="s-ip" min="0" max="10000"><small>0 means no limit.</small></label>
+        </div>
+        <button class="btn primary" type="submit"><span class="btn-label">Save settings</span></button>
+      </form>
+
+      <h2 class="sec">Issued codes</h2>
+      <div class="dlg-actions" style="justify-content:flex-start;margin:0 0 12px">
+        <a class="btn ghost small" href="/api/admin/codes.csv"><span class="btn-label">Download CSV</span></a>
+        <button class="btn ghost small" id="reload-codes"><span class="btn-label">Refresh</span></button>
+      </div>
+      <div class="glass codes" id="codes"></div>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <form id="task-form" method="dialog">
+      <h3 id="dlg-title">Add task</h3>
+      <div class="row2">
+        <label class="field"><span>Title</span><input type="text" id="f-title" maxlength="80" required placeholder="Follow on X"></label>
+        <label class="field"><span>Link</span><input type="url" id="f-url" maxlength="500" required placeholder="https://"></label>
+      </div>
+      <label class="field"><span>Short description</span><input type="text" id="f-desc" maxlength="200" placeholder="Tell players what to do"></label>
+      <div class="row2">
+        <label class="field"><span>Action button</span><input type="text" id="f-action" maxlength="40" placeholder="Follow"></label>
+        <label class="field"><span>Confirm button</span><input type="text" id="f-done" maxlength="40" placeholder="I've Followed"></label>
+      </div>
+      <div class="field"><span>Icon</span><div class="picker" id="picker"></div>
+        <input type="text" id="f-icon-url" placeholder="Or paste an https:// image URL"></div>
+      <label class="check"><input type="checkbox" id="f-enabled" checked><span>Show this task on the site</span></label>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="cancel"><span class="btn-label">Cancel</span></button>
+        <button type="submit" class="btn primary" id="save"><span class="btn-label">Save task</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>
